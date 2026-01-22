@@ -1,13 +1,15 @@
 class Yatzy:
 
+    def __init__(self, *dice):
+        self.dice = list(dice)
+
     @staticmethod
     def chance(*dice):
         return sum(dice)
 
     @staticmethod
-    def yatzy(*dice):
+    def yatzy(dice):
         return 50 if len(set(dice)) == 1 else 0
-
 
     @staticmethod
     def sum_equals(value, *dice):
@@ -25,18 +27,14 @@ class Yatzy:
     def threes(*dice):
         return Yatzy.sum_equals(3, *dice)
 
-    @staticmethod
-    def fours(*dice):
-        return Yatzy.sum_equals(4, *dice)
+    def fours(self):
+        return self.dice.count(4) * 4
 
-    @staticmethod
-    def fives(*dice):
-        return Yatzy.sum_equals(5, *dice)
+    def fives(self):
+        return self.dice.count(5) * 5
 
-    @staticmethod
-    def sixes(*dice):
-        return Yatzy.sum_equals(6, *dice)
-
+    def sixes(self):
+        return self.dice.count(6) * 6
 
     @staticmethod
     def max_repeated(times, *dice):
@@ -45,21 +43,12 @@ class Yatzy:
                 return value * times
         return 0
 
-    @staticmethod
-    def pair(*dice):
-        return Yatzy.max_repeated(2, *dice)
+    def score_pair(self, d1, d2, d3, d4, d5):
+        return Yatzy.max_repeated(2, d1, d2, d3, d4, d5)
 
-    @staticmethod
-    def three_of_a_kind(*dice):
-        return Yatzy.max_repeated(3, *dice)
-
-    @staticmethod
-    def four_of_a_kind(*dice):
-        return Yatzy.max_repeated(4, *dice)
-    
-    @staticmethod
-    def two_pairs(*dice):
+    def two_pair(self, d1, d2, d3, d4, d5):
         pairs = []
+        dice = [d1, d2, d3, d4, d5]
 
         for value in range(6, 0, -1):
             if dice.count(value) >= 2:
@@ -67,5 +56,30 @@ class Yatzy:
 
         if len(pairs) == 2:
             return (pairs[0] + pairs[1]) * 2
+        return 0
 
+    @staticmethod
+    def three_of_a_kind(d1, d2, d3, d4, d5):
+        return Yatzy.max_repeated(3, d1, d2, d3, d4, d5)
+
+    @staticmethod
+    def four_of_a_kind(d1, d2, d3, d4, d5):
+        return Yatzy.max_repeated(4, d1, d2, d3, d4, d5)
+
+    @staticmethod
+    def smallStraight(d1, d2, d3, d4, d5):
+        return 15 if sorted([d1, d2, d3, d4, d5]) == [1, 2, 3, 4, 5] else 0
+
+    @staticmethod
+    def largeStraight(d1, d2, d3, d4, d5):
+        return 20 if sorted([d1, d2, d3, d4, d5]) == [2, 3, 4, 5, 6] else 0
+
+    @staticmethod
+    def fullHouse(d1, d2, d3, d4, d5):
+        dice = [d1, d2, d3, d4, d5]
+        pair = Yatzy.max_repeated(2, *dice)
+        three = Yatzy.max_repeated(3, *dice)
+
+        if pair and three:
+            return pair + three
         return 0

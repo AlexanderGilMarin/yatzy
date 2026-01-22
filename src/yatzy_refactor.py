@@ -56,3 +56,16 @@ class Yatzy:
     @staticmethod
     def four_of_a_kind(*dice):
         return Yatzy.max_repeated(4, *dice)
+    
+    @staticmethod
+    def two_pairs(*dice):
+        pairs = []
+
+        for value in range(6, 0, -1):
+            if dice.count(value) >= 2:
+                pairs.append(value)
+
+        if len(pairs) == 2:
+            return (pairs[0] + pairs[1]) * 2
+
+        return 0

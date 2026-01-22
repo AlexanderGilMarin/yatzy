@@ -1,5 +1,8 @@
 class Yatzy:
 
+    ZERO = 0
+    FIFTY = 50
+
     def __init__(self, *dice):
         self.dice = list(dice)
 
@@ -9,7 +12,7 @@ class Yatzy:
 
     @staticmethod
     def yatzy(dice):
-        return 50 if len(set(dice)) == 1 else 0
+        return Yatzy.FIFTY if len(set(dice)) == 1 else Yatzy.ZERO
 
     @staticmethod
     def sum_equals(value, *dice):
@@ -41,7 +44,7 @@ class Yatzy:
         for value in range(6, 0, -1):
             if dice.count(value) >= times:
                 return value * times
-        return 0
+        return Yatzy.ZERO
 
     def score_pair(self, d1, d2, d3, d4, d5):
         return Yatzy.max_repeated(2, d1, d2, d3, d4, d5)
@@ -56,7 +59,7 @@ class Yatzy:
 
         if len(pairs) == 2:
             return (pairs[0] + pairs[1]) * 2
-        return 0
+        return Yatzy.ZERO
 
     @staticmethod
     def three_of_a_kind(d1, d2, d3, d4, d5):
@@ -68,11 +71,11 @@ class Yatzy:
 
     @staticmethod
     def smallStraight(d1, d2, d3, d4, d5):
-        return 15 if sorted([d1, d2, d3, d4, d5]) == [1, 2, 3, 4, 5] else 0
+        return 15 if sorted([d1, d2, d3, d4, d5]) == [1, 2, 3, 4, 5] else Yatzy.ZERO
 
     @staticmethod
     def largeStraight(d1, d2, d3, d4, d5):
-        return 20 if sorted([d1, d2, d3, d4, d5]) == [2, 3, 4, 5, 6] else 0
+        return 20 if sorted([d1, d2, d3, d4, d5]) == [2, 3, 4, 5, 6] else Yatzy.ZERO
 
     @staticmethod
     def fullHouse(d1, d2, d3, d4, d5):
@@ -82,4 +85,4 @@ class Yatzy:
 
         if pair and three:
             return pair + three
-        return 0
+        return Yatzy.ZERO

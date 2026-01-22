@@ -36,3 +36,23 @@ class Yatzy:
     @staticmethod
     def sixes(*dice):
         return Yatzy.sum_equals(6, *dice)
+
+
+    @staticmethod
+    def max_repeated(times, *dice):
+        for value in range(6, 0, -1):
+            if dice.count(value) >= times:
+                return value * times
+        return 0
+
+    @staticmethod
+    def pair(*dice):
+        return Yatzy.max_repeated(2, *dice)
+
+    @staticmethod
+    def three_of_a_kind(*dice):
+        return Yatzy.max_repeated(3, *dice)
+
+    @staticmethod
+    def four_of_a_kind(*dice):
+        return Yatzy.max_repeated(4, *dice)

@@ -1,13 +1,10 @@
 class Yatzy:
 
     @staticmethod
-    def chance(d1, d2, d3, d4, d5):
+    def chance(*dice):
         total = 0
-        total += d1
-        total += d2
-        total += d3
-        total += d4
-        total += d5
+        for die in dice:
+            total += die
         return total
 
     @staticmethod
@@ -21,31 +18,24 @@ class Yatzy:
         return 0
 
     @staticmethod
-    def score_number(value, d1, d2, d3, d4, d5):
+    def score_number(value, *dice):
         total = 0
-        if d1 == value:
-            total += value
-        if d2 == value:
-            total += value
-        if d3 == value:
-            total += value
-        if d4 == value:
-            total += value
-        if d5 == value:
-            total += value
+        for die in dice:
+            if die == value:
+                total += value
         return total
 
     @staticmethod
-    def ones(d1, d2, d3, d4, d5):
-        return Yatzy.score_number(1, d1, d2, d3, d4, d5)
+    def ones(*dice):
+        return Yatzy.score_number(1, *dice)
 
     @staticmethod
-    def twos(d1, d2, d3, d4, d5):
-        return Yatzy.score_number(2, d1, d2, d3, d4, d5)
+    def twos(*dice):
+        return Yatzy.score_number(2, *dice)
 
     @staticmethod
-    def threes(d1, d2, d3, d4, d5):
-        return Yatzy.score_number(3, d1, d2, d3, d4, d5)
+    def threes(*dice):
+        return Yatzy.score_number(3, *dice)
 
     def __init__(self, d1=0, d2=0, d3=0, d4=0, d5=0):
         self.dice = [0] * 5

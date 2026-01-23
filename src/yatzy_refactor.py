@@ -1,3 +1,6 @@
+from src.pips import Pips
+
+
 class Yatzy:
 
     ZERO = 0
@@ -20,18 +23,18 @@ class Yatzy:
 
     @staticmethod
     def ones(*dice):
-        return Yatzy.sum_equals(1, *dice)
+        return Yatzy.sum_equals(Pips.ONE.value, *dice)
 
     @staticmethod
     def twos(*dice):
-        return Yatzy.sum_equals(2, *dice)
+        return Yatzy.sum_equals(Pips.TWO.value, *dice)
 
     @staticmethod
     def threes(*dice):
         return Yatzy.sum_equals(3, *dice)
 
     def fours(self):
-        return self.dice.count(4) * 4
+        return self.dice.count(Pips.FOUR.value) * Pips.FOUR.value
 
     def fives(self):
         return self.dice.count(5) * 5
@@ -41,9 +44,9 @@ class Yatzy:
 
     @staticmethod
     def max_repeated(times, *dice):
-        for value in range(6, 0, -1):
-            if dice.count(value) >= times:
-                return value * times
+        for pip in Pips.reversedValues():
+            if dice.count(pip) >= times:
+                return pip * times
         return Yatzy.ZERO
 
     def score_pair(self, d1, d2, d3, d4, d5):

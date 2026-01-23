@@ -76,12 +76,14 @@ class Yatzy:
     @staticmethod
     def smallStraight(d1, d2, d3, d4, d5):
         dice = {d1, d2, d3, d4, d5}
-        return 15 if not (Pips.minus(Pips.SIX) - dice) else Yatzy.ZERO
+        return 15 if not (set(Pips.values()) - {Pips.SIX.value} - dice) else Yatzy.ZERO
 
 
     @staticmethod
     def largeStraight(d1, d2, d3, d4, d5):
-        return 20 if sorted([d1, d2, d3, d4, d5]) == [2, 3, 4, 5, 6] else Yatzy.ZERO
+        dice = {d1, d2, d3, d4, d5}
+        return 20 if not (Pips.minus(Pips.ONE) - dice) else Yatzy.ZERO
+    
 
     @staticmethod
     def fullHouse(d1, d2, d3, d4, d5):

@@ -31,16 +31,17 @@ class Yatzy:
 
     @staticmethod
     def threes(*dice):
-        return Yatzy.sum_equals(3, *dice)
+        return Yatzy.sum_equals(Pips.THREE.value, *dice)
+
 
     def fours(self):
         return self.dice.count(Pips.FOUR.value) * Pips.FOUR.value
 
     def fives(self):
-        return self.dice.count(5) * 5
+        return self.dice.count(Pips.FIVE.value) * Pips.FIVE.value
 
     def sixes(self):
-        return self.dice.count(6) * 6
+        return self.dice.count(Pips.SIX.value) * Pips.SIX.value
 
     @staticmethod
     def max_repeated(times, *dice):
